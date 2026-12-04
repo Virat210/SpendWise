@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpendWise - A modern and beginner-friendly personal expense tracker to manage daily spending and budgets.">
+  <title>SpendWise – Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+  <!-- Google Font for clean modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="header">
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="logo">
+        <span class="logo-icon">💰</span>
+        <span class="logo-text">SpendWise</span>
+      </div>
+
+      <!-- Hamburger button for mobile menu -->
+      <button id="menu-toggle-btn" class="menu-toggle" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+
+      <!-- Navigation links and dark mode toggle -->
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#expenses-section" class="nav-link">Expenses</a></li>
+        <li><a href="#budget-section" class="nav-link">Budget</a></li>
+        <li><a href="#summary-section" class="nav-link">Summary</a></li>
+        <li>
+          <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle dark mode">
+            <span id="theme-icon">☾</span> <span id="theme-text">Dark Mode</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- 1. HERO / WELCOME SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="badge">Simple Personal Finance</span>
+          <h1 class="hero-title">Take Control of Your Money</h1>
+          <p class="hero-subtitle">
+            Track your daily expenses, manage your budget, and understand where your money goes with clear visual summaries.
+          </p>
+          <a href="#expenses-section" class="btn btn-primary hero-btn">Start Tracking</a>
+        </div>
+
+        <!-- Decorative finance card mockup made with pure HTML & CSS -->
+        <div class="hero-illustration">
+          <div class="finance-card preview-card">
+            <div class="card-chip"></div>
+            <div class="card-balance-label">Current Balance</div>
+            <div class="card-balance-val">₹14,250.00</div>
+            <div class="card-details">
+              <span>SpendWise Wallet</span>
+              <span>✦ Active</span>
+            </div>
+          </div>
+          <div class="floating-badge badge-top">
+            <span class="badge-icon">📈</span>
+            <div>
+              <small>Monthly Savings</small>
+              <strong>+28% Saved</strong>
+            </div>
+          </div>
+          <div class="floating-badge badge-bottom">
+            <span class="badge-icon">🎯</span>
+            <div>
+              <small>Budget Status</small>
+              <strong>On Track</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD SUMMARY STATS CARDS -->
+    <section class="stats-section" aria-label="Dashboard Overview">
+      <div class="stats-grid">
+
+        <!-- Card 1: Total Expenses -->
+        <div class="stat-card">
+          <div class="stat-icon-box expense-icon">💸</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Expenses</span>
+            <h2 id="total-expenses" class="stat-value">₹0</h2>
+          </div>
+        </div>
+
+        <!-- Card 2: Monthly Budget -->
+        <div class="stat-card">
+          <div class="stat-icon-box budget-icon">🎯</div>
+          <div class="stat-info">
+            <span class="stat-label">Monthly Budget</span>
+            <h2 id="monthly-budget-display" class="stat-value">₹5,000</h2>
+          </div>
+        </div>
+
+        <!-- Card 3: Remaining Budget -->
+        <div class="stat-card">
+          <div class="stat-icon-box remaining-icon">💰</div>
+          <div class="stat-info">
+            <span class="stat-label">Remaining Budget</span>
+            <h2 id="remaining-budget-display" class="stat-value">₹5,000</h2>
+          </div>
+        </div>
+
+        <!-- Card 4: Number of Expenses -->
+        <div class="stat-card">
+          <div class="stat-icon-box count-icon">📝</div>
+          <div class="stat-info">
+            <span class="stat-label">Number of Expenses</span>
+            <h2 id="expense-count" class="stat-value">0</h2>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. MAIN DASHBOARD CONTENT GRID -->
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN: Forms (Add Expense & Set Budget) -->
+      <div class="dashboard-left-col">
+
+        <!-- ADD NEW EXPENSE SECTION -->
+        <section id="expenses-section" class="card form-card">
+          <div class="card-header">
+            <h2 class="card-title">Add New Expense</h2>
+            <p class="card-subtitle">Record a spending entry to track your money</p>
+          </div>
+
+          <!-- Error Alert Banner -->
+          <div id="form-error" class="alert alert-error" style="display: none;"></div>
+
+          <form id="expense-form" novalidate>
+            <!-- Expense Name -->
+            <div class="form-group">
+              <label for="expense-name">Expense Name</label>
+              <input type="text" id="expense-name" placeholder="e.g., College Lunch, Books" required>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group">
+              <label for="expense-amount">Amount (₹)</label>
+              <input type="number" id="expense-amount" placeholder="e.g., 250" min="1" step="any" required>
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label for="expense-category">Category</label>
+              <select id="expense-category" required>
+                <option value="Food">🍔 Food</option>
+                <option value="Travel">🚌 Travel</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Education">📚 Education</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Other">📦 Other</option>
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="expense-date">Date</label>
+              <input type="date" id="expense-date" required>
+            </div>
+
+            <button type="submit" id="add-expense-btn" class="btn btn-primary btn-block">
+              + Add Expense
+            </button>
+          </form>
+        </section>
+
+        <!-- MONTHLY BUDGET SECTION -->
+        <section id="budget-section" class="card budget-card">
+          <div class="card-header">
+            <h2 class="card-title">Monthly Budget</h2>
+            <p class="card-subtitle">Set your total spending limit for this month</p>
+          </div>
+
+          <div class="budget-input-group">
+            <div class="form-group">
+              <label for="budget-input">Set Budget Amount (₹)</label>
+              <div class="input-with-button">
+                <input type="number" id="budget-input" placeholder="e.g., 5000" min="0">
+                <button type="button" id="set-budget-btn" class="btn btn-secondary">Set Budget</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Budget Status Message Box -->
+          <div id="budget-status-box" class="budget-status-box status-positive">
+            <span id="budget-status-icon">✓</span>
+            <span id="budget-status-text">You have ₹5,000 remaining</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Expense List & Spending Summary -->
+      <div class="dashboard-right-col">
+
+        <!-- EXPENSE LIST SECTION WITH CATEGORY FILTER -->
+        <section class="card expense-list-card">
+          <div class="card-header list-header">
+            <div>
+              <h2 class="card-title">Recent Expenses</h2>
+              <p class="card-subtitle">View and manage all your logged transactions</p>
+            </div>
+            <!-- Clear All Data Button (Helpful for testing & reset) -->
+            <button id="reset-data-btn" class="btn-text-danger" title="Reset all expenses and budget">Reset Demo Data</button>
+          </div>
+
+          <!-- CATEGORY FILTER BUTTONS -->
+          <div class="filter-container">
+            <span class="filter-label">Filter:</span>
+            <div class="filter-buttons" id="filter-buttons">
+              <button type="button" class="filter-btn active" data-category="All">All</button>
+              <button type="button" class="filter-btn" data-category="Food">Food</button>
+              <button type="button" class="filter-btn" data-category="Travel">Travel</button>
+              <button type="button" class="filter-btn" data-category="Shopping">Shopping</button>
+              <button type="button" class="filter-btn" data-category="Education">Education</button>
+              <button type="button" class="filter-btn" data-category="Entertainment">Entertainment</button>
+              <button type="button" class="filter-btn" data-category="Other">Other</button>
+            </div>
+          </div>
+
+          <!-- EXPENSES TABLE CONTAINER -->
+          <div class="table-responsive">
+            <table class="expense-table" id="expense-table">
+              <thead>
+                <tr>
+                  <th>Expense</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="expense-table-body">
+                <!-- Rows dynamically injected by script.js -->
+              </tbody>
+            </table>
+
+            <!-- Empty State Display -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+              <div class="empty-icon">📭</div>
+              <p class="empty-text">No expenses found for this category.</p>
+              <small>Use the form on the left to record your first expense!</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPENDING SUMMARY SECTION WITH PROGRESS BARS -->
+        <section id="summary-section" class="card summary-card">
+          <div class="card-header">
+            <h2 class="card-title">Spending Summary</h2>
+            <p class="card-subtitle">Category-wise breakdown of where your money went</p>
+          </div>
+
+          <div id="category-summary-list" class="category-summary-list">
+            <!-- Progress bars dynamically injected by script.js -->
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- 4. SIMPLE MOTIVATION / TIP SECTION -->
+    <section class="tips-section" aria-label="Money Saving Tips">
+      <div class="tip-card card">
+        <div class="tip-header">
+          <div class="tip-title-box">
+            <span class="tip-icon">💡</span>
+            <h3>Money Tip</h3>
+          </div>
+          <button id="new-tip-btn" class="btn btn-secondary btn-sm">Show Another Tip</button>
+        </div>
+        <p id="tip-text" class="tip-content">
+          Track small expenses like tea and snacks because they can quickly add up over a month.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <span>💰 SpendWise</span>
+      </div>
+      <p class="footer-text">
+        College Web Development Mini Project &bull; Built with pure HTML, CSS, and Vanilla JavaScript.
+      </p>
+      <p class="footer-copy">
+        &copy; 2026 SpendWise. Designed for smart student budgeting.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Link to beginner-friendly JavaScript file -->
+  <script src="script.js?v=8"></script>
+</body>
+</html>
